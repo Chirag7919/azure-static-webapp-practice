@@ -1,0 +1,17 @@
+
+trigger:
+  - main
+
+pool:
+  default
+
+steps:
+  - checkout: self
+
+  - task: AzureStaticWebApp@0
+    displayName: 'Deploy Azure Static Web App'
+    inputs:
+      azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
+      app_location: '/'
+      api_location: ''
+      output_location: ''
